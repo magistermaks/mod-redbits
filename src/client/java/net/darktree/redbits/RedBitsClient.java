@@ -7,9 +7,10 @@ import net.darktree.redbits.utils.LookAtTickHandle;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.MinecartRenderer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.RedstoneWireBlock;
@@ -26,7 +27,7 @@ public class RedBitsClient implements ClientModInitializer {
 		BlockColorRegistry.register(List.of(state -> ColorProvider.getColor(state.getValue(AnalogLampBlock.POWER))), RedBits.RGB_LAMP);
 
 		// minecart renderer
-		EntityRendererRegistry.register(RedBits.EMITTER_MINECART, ctx -> new MinecartRenderer(ctx, ModelLayers.TNT_MINECART));
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, RedBits.EMITTER_MINECART, ctx -> new MinecartRenderer(ctx, ModelLayers.TNT_MINECART));
 
 		ClientTickEvents.END_LEVEL_TICK.register(world -> {
 			Player player = Minecraft.getInstance().player;

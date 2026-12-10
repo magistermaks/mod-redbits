@@ -18,6 +18,7 @@ import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -44,7 +45,7 @@ import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RedstoneLampBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -98,23 +99,23 @@ public class RedBits implements ModInitializer {
 	}
 
 	private static Function<BlockBehaviour.Properties, Block> getGateFactory(Function<BlockBehaviour.Properties, Block> factory) {
-		return setting -> factory.apply(setting.instabreak().sound(SoundType.WOOD).pushReaction(PushReaction.POPPED));
+		return setting -> factory.apply(setting.instabreak().sound(BlockSoundSets.WOOD).pushReaction(PushReaction.POPPED));
 	}
 
 	private static Function<BlockBehaviour.Properties, Block> getPressurePlateFactory(ComplexPressurePlateBlock.CollisionCondition condition, MapColor color) {
-		return setting -> new ComplexPressurePlateBlock(condition, setting.sound(SoundType.STONE).forceSolidOn().requiresCorrectToolForDrops().noCollision().strength(0.5f).mapColor(MapColor.COLOR_BLACK));
+		return setting -> new ComplexPressurePlateBlock(condition, setting.sound(BlockSoundSets.STONE).forceSolidOn().requiresCorrectToolForDrops().noCollision().strength(0.5f).mapColor(MapColor.COLOR_BLACK));
 	}
 
 	// Buttons
-	public final static Block OAK_LARGE_BUTTON = registerBlock("oak_large_button", getButtonFactory(BlockSetType.OAK));
-	public final static Block SPRUCE_LARGE_BUTTON = registerBlock("spruce_large_button", getButtonFactory(BlockSetType.SPRUCE));
-	public final static Block BIRCH_LARGE_BUTTON = registerBlock("birch_large_button", getButtonFactory(BlockSetType.BIRCH));
-	public final static Block JUNGLE_LARGE_BUTTON = registerBlock("jungle_large_button", getButtonFactory(BlockSetType.JUNGLE));
-	public final static Block ACACIA_LARGE_BUTTON = registerBlock("acacia_large_button", getButtonFactory(BlockSetType.ACACIA));
-	public final static Block DARK_OAK_LARGE_BUTTON = registerBlock("dark_oak_large_button", getButtonFactory(BlockSetType.DARK_OAK));
-	public final static Block MANGROVE_LARGE_BUTTON = registerBlock("mangrove_large_button", getButtonFactory(BlockSetType.MANGROVE));
+	public final static Block OAK_LARGE_BUTTON = registerBlock("oak_large_button", getButtonFactory(BlockSetType.DEFAULT_WOOD));
+	public final static Block SPRUCE_LARGE_BUTTON = registerBlock("spruce_large_button", getButtonFactory(BlockSetType.DEFAULT_WOOD));
+	public final static Block BIRCH_LARGE_BUTTON = registerBlock("birch_large_button", getButtonFactory(BlockSetType.DEFAULT_WOOD));
+	public final static Block JUNGLE_LARGE_BUTTON = registerBlock("jungle_large_button", getButtonFactory(BlockSetType.DEFAULT_WOOD));
+	public final static Block ACACIA_LARGE_BUTTON = registerBlock("acacia_large_button", getButtonFactory(BlockSetType.DEFAULT_WOOD));
+	public final static Block DARK_OAK_LARGE_BUTTON = registerBlock("dark_oak_large_button", getButtonFactory(BlockSetType.DEFAULT_WOOD));
+	public final static Block MANGROVE_LARGE_BUTTON = registerBlock("mangrove_large_button", getButtonFactory(BlockSetType.DEFAULT_WOOD));
 	public final static Block CHERRY_LARGE_BUTTON = registerBlock("cherry_large_button", getButtonFactory(BlockSetType.CHERRY));
-	public final static Block PALE_OAK_LARGE_BUTTON = registerBlock("pale_oak_large_button", getButtonFactory(BlockSetType.PALE_OAK));
+	public final static Block PALE_OAK_LARGE_BUTTON = registerBlock("pale_oak_large_button", getButtonFactory(BlockSetType.DEFAULT_WOOD));
 	public final static Block BAMBOO_LARGE_BUTTON = registerBlock("bamboo_large_button", getButtonFactory(BlockSetType.BAMBOO));
 	public final static Block CRIMSON_LARGE_BUTTON = registerBlock("crimson_large_button", getButtonFactory(BlockSetType.CRIMSON));
 	public final static Block WARPED_LARGE_BUTTON = registerBlock("warped_large_button", getButtonFactory(BlockSetType.WARPED));
@@ -146,13 +147,13 @@ public class RedBits implements ModInitializer {
 			.build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(NAMESPACE, "emitter_minecart")));
 
 	// Other Components
-	public final static Block REDSTONE_LAMP = registerBlock("redstone_lamp", settings -> new RedstoneLampBlock(settings.lightLevel(n -> n.getValue(BlockStateProperties.LIT) ? 1 : 0).emissiveRendering(state -> state.getValue(BlockStateProperties.LIT)).strength(0.3f).sound(SoundType.GLASS).isValidSpawn(Blocks::always)));
-	public final static Block RGB_LAMP = registerBlock("rgb_lamp", settings -> new AnalogLampBlock(settings.lightLevel(n -> n.getValue(AnalogLampBlock.POWER) > 0 ? 1 : 0).emissiveRendering(state -> state.getValue(AnalogLampBlock.POWER) > 0).strength(0.3F).strength(0.3f).sound(SoundType.GLASS).isValidSpawn(Blocks::always)));
-	public final static Block REDSTONE_EMITTER = registerBlock("emitter", settings -> new EmitterBlock(settings.requiresCorrectToolForDrops().strength(3.5f).sound(SoundType.STONE).forceSolidOn()));
-	public final static Block VISION_SENSOR = registerBlock("vision_sensor", settings -> new VisionSensorBlock(settings.requiresCorrectToolForDrops().strength(3.5f).sound(SoundType.STONE).forceSolidOn()));
-	public final static Block INVERTED_REDSTONE_TORCH = registerBlock("inverted_redstone_torch", settings -> new InvertedRedstoneTorchBlock(settings.pushReaction(PushReaction.POPPED).noCollision().instabreak().lightLevel(n -> n.getValue(BlockStateProperties.LIT) ? 7 : 0).sound(SoundType.WOOD)));
-	public final static Block INVERTED_REDSTONE_WALL_TORCH = registerBlock("inverted_redstone_wall_torch", settings -> new WallInvertedRedstoneTorchBlock(settings.pushReaction(PushReaction.POPPED).noCollision().instabreak().lightLevel(n -> n.getValue(BlockStateProperties.LIT) ? 7 : 0).sound(SoundType.WOOD)));
-	public final static Item EMITTER_MINECART_ITEM = registerItem("emitter_minecart", settings -> new MinecartItem(EMITTER_MINECART, settings.stacksTo(1)));
+	public final static Block REDSTONE_LAMP = registerBlock("redstone_lamp", settings -> new RedstoneLampBlock(settings.lightLevel(n -> n.getValue(BlockStateProperties.LIT) ? 1 : 0).emissiveRendering(state -> state.getValue(BlockStateProperties.LIT)).strength(0.3f).sound(BlockSoundSets.GLASS).isValidSpawn(Blocks::always)));
+	public final static Block RGB_LAMP = registerBlock("rgb_lamp", settings -> new AnalogLampBlock(settings.lightLevel(n -> n.getValue(AnalogLampBlock.POWER) > 0 ? 1 : 0).emissiveRendering(state -> state.getValue(AnalogLampBlock.POWER) > 0).strength(0.3F).strength(0.3f).sound(BlockSoundSets.GLASS).isValidSpawn(Blocks::always)));
+	public final static Block REDSTONE_EMITTER = registerBlock("emitter", settings -> new EmitterBlock(settings.requiresCorrectToolForDrops().strength(3.5f).sound(BlockSoundSets.STONE).forceSolidOn()));
+	public final static Block VISION_SENSOR = registerBlock("vision_sensor", settings -> new VisionSensorBlock(settings.requiresCorrectToolForDrops().strength(3.5f).sound(BlockSoundSets.STONE).forceSolidOn()));
+	public final static Block INVERTED_REDSTONE_TORCH = registerBlock("inverted_redstone_torch", settings -> new InvertedRedstoneTorchBlock(settings.pushReaction(PushReaction.POPPED).noCollision().instabreak().lightLevel(n -> n.getValue(BlockStateProperties.LIT) ? 7 : 0).sound(BlockSoundSets.WOOD)));
+	public final static Block INVERTED_REDSTONE_WALL_TORCH = registerBlock("inverted_redstone_wall_torch", settings -> new WallInvertedRedstoneTorchBlock(settings.pushReaction(PushReaction.POPPED).noCollision().instabreak().lightLevel(n -> n.getValue(BlockStateProperties.LIT) ? 7 : 0).sound(BlockSoundSets.WOOD)));
+	public final static Item EMITTER_MINECART_ITEM = registerItem("emitter_minecart", settings -> new MinecartItem(settings.stacksTo(1).spawns(EMITTER_MINECART).dispensed(DispenseBehaviorIds.MINECART)));
 	public final static Item GUIDE = ProxyBookItem.createInstance();
 
 	// Statistics

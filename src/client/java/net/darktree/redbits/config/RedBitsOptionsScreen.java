@@ -87,7 +87,9 @@ public class RedBitsOptionsScreen extends OptionsSubScreen {
 
 	@Override
 	protected void addOptions() {
-		getOptions().forEach(list::addBig);
+		if (list != null) {
+			getOptions().forEach(list::addBig);
+		}
 	}
 
 }

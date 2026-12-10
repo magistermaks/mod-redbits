@@ -7,7 +7,9 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.world.level.block.Block;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 public class RedBitsModelProvider extends FabricModelProvider {
 
 	public RedBitsModelProvider(FabricPackOutput output) {
