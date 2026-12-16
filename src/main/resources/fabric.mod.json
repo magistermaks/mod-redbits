@@ -28,6 +28,9 @@
 		],
 		"fabric-datagen": [
           "net.darktree.redbits.RedBitsData"
+		],
+		"fabric-gametest": [
+			"net.darktree.redbits.test.JunctionAndBridgeTest"
 		]
 	},
 

@@ -23,6 +23,12 @@ fabricApi {
 	configureDataGeneration() {
 		client = true
 	}
+
+	configureTests {
+		createSourceSet = false
+		modId = "redbits-test-${project.name}"
+		eula = true
+	}
 }
 
 repositories {
