@@ -30,7 +30,9 @@
           "net.darktree.redbits.RedBitsData"
 		],
 		"fabric-gametest": [
-			"net.darktree.redbits.test.JunctionAndBridgeTest"
+			"net.darktree.redbits.test.JunctionAndBridgeTest",
+			"net.darktree.redbits.test.ProjectorTest",
+			"net.darktree.redbits.test.BitsTest"
 		]
 	},
 

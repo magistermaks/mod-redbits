@@ -22,6 +22,10 @@ public abstract class GateTest {
         helper.assertBlockProperty(pos, BlockStateProperties.POWER, level -> level == expected, Component.literal("Expected power equal " + expected));
     }
 
+    protected static void assertWireHasPower(GameTestHelper helper, BlockPos pos, boolean powered) {
+        helper.assertBlockProperty(pos, BlockStateProperties.POWER, level -> powered ? (level > 0) : (level == 0), Component.literal(powered ? "Expected powered" : "Expected unpowered"));
+    }
+
     protected static void assertPowered(GameTestHelper helper, BlockPos pos, boolean powered) {
         helper.assertBlockProperty(pos, BlockStateProperties.POWERED, powered);
     }
