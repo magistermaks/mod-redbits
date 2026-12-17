@@ -6,6 +6,7 @@ import net.darktree.redbits.blocks.gate.FlipFlopBlock;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 
 public class BitsTest extends GateTest {
@@ -169,6 +170,30 @@ public class BitsTest extends GateTest {
 					helper.succeed();
 				});
 			});
+		});
+	}
+
+	@GameTest(structure = "redbits:test/plates")
+	public void testPressurePlates(GameTestHelper helper) {
+		helper.setBlock(0, 1, 0, Blocks.REDSTONE_BLOCK);
+
+		BlockPos lamp = new BlockPos(0, 1, 7);
+		assertLit(helper, lamp, false);
+
+		helper.runAfterDelay(16, () -> {
+			assertLit(helper, lamp, true);
+			helper.succeed();
+		});
+	}
+
+	@GameTest(structure = "redbits:test/campfire", maxTicks = 700)
+	public void testCampfireIntegration(GameTestHelper helper) {
+		helper.pullLever(2, 3, 2);
+
+		helper.runAfterDelay(620, () -> {
+			helper.assertItemEntityPresent(Items.COOKED_PORKCHOP);
+			helper.assertItemEntityPresent(Items.COOKED_RABBIT);
+			helper.succeed();
 		});
 	}
 
