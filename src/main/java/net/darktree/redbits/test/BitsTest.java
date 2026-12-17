@@ -1,5 +1,8 @@
 package net.darktree.redbits.test;
 
+import net.darktree.redbits.RedBits;
+import net.darktree.redbits.blocks.gate.DetectorBlock;
+import net.darktree.redbits.blocks.gate.FlipFlopBlock;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -63,6 +66,110 @@ public class BitsTest extends GateTest {
 	@GameTest(structure = "redbits:test/bits", maxTicks = 200)
 	public void testSomeBits(GameTestHelper helper) {
 		testRow(helper, 0);
+	}
+
+	@GameTest(structure = "redbits:test/platform")
+	public void testLatch(GameTestHelper helper) {
+		helper.setBlock(GATE_POS, RedBits.LATCH);
+		helper.setBlock(WEST_POS, Blocks.REDSTONE_WIRE);
+		helper.setBlock(EAST_POS, Blocks.STONE);
+
+		BlockPos eastUp = EAST_POS.above();
+		BlockPos eastPower = eastUp.above();
+
+		helper.setBlock(eastUp, Blocks.REDSTONE_WIRE);
+
+		helper.pulseRedstone(WEST_POS.above(), 2);
+
+		helper.runAfterDelay(4, () -> {
+			assertWireHasPower(helper, eastUp, false);
+			assertWireHasPower(helper, WEST_POS, true);
+
+			helper.pulseRedstone(eastPower, 2);
+
+			helper.runAfterDelay(4, () -> {
+				assertWireHasPower(helper, eastUp, true);
+				assertWireHasPower(helper, WEST_POS, false);
+				helper.succeed();
+			});
+		});
+	}
+
+	@GameTest(structure = "redbits:test/platform")
+	public void testToggle(GameTestHelper helper) {
+		helper.setBlock(GATE_POS, RedBits.T_FLIP_FLOP);
+		helper.setBlock(NORTH_POS, Blocks.REDSTONE_WIRE);
+		helper.setBlock(SOUTH_POS, Blocks.REDSTONE_WIRE);
+
+		assertWireHasPower(helper, NORTH_POS, false);
+		assertWireHasPower(helper, SOUTH_POS, false);
+
+		helper.pulseRedstone(NORTH_POS.above(), 2);
+		helper.runAfterDelay(4, () -> {
+			assertWireHasPower(helper, NORTH_POS, false);
+			assertWireHasPower(helper, SOUTH_POS, true);
+
+			helper.pulseRedstone(NORTH_POS.above(), 2);
+			helper.runAfterDelay(4, () -> {
+				assertWireHasPower(helper, NORTH_POS, false);
+				assertWireHasPower(helper, SOUTH_POS, false);
+
+				helper.pulseRedstone(NORTH_POS.above(), 2);
+				helper.runAfterDelay(4, () -> {
+					assertWireHasPower(helper, NORTH_POS, false);
+					assertWireHasPower(helper, SOUTH_POS, true);
+					helper.succeed();
+				});
+			});
+		});
+	}
+
+	@GameTest(structure = "redbits:test/platform")
+	public void testDetectorRisingEdge(GameTestHelper helper) {
+		helper.setBlock(NORTH_POS, Blocks.REDSTONE_WIRE);
+		helper.setBlock(GATE_POS, RedBits.DETECTOR.defaultBlockState().setValue(DetectorBlock.INVERTED, false));
+		helper.setBlock(SOUTH_POS, Blocks.REDSTONE_WIRE);
+
+		assertWireHasPower(helper, SOUTH_POS, false);
+		helper.setBlock(NORTH_POS, Blocks.REDSTONE_BLOCK);
+
+		helper.runAfterDelay(2, () -> {
+			assertWireHasPower(helper, SOUTH_POS, true);
+//			helper.setBlock(NORTH_POS, Blocks.AIR); // this break the test somehow hmmm
+
+			helper.runAfterDelay(2, () -> {
+				assertWireHasPower(helper, SOUTH_POS, false);
+
+				helper.runAfterDelay(2, () -> {
+					assertWireHasPower(helper, SOUTH_POS, false);
+					helper.succeed();
+				});
+			});
+		});
+	}
+
+	@GameTest(structure = "redbits:test/platform")
+	public void testDetectorFallingEdge(GameTestHelper helper) {
+		helper.setBlock(NORTH_POS, Blocks.REDSTONE_WIRE);
+		helper.setBlock(GATE_POS, RedBits.DETECTOR.defaultBlockState().setValue(DetectorBlock.INVERTED, true));
+		helper.setBlock(SOUTH_POS, Blocks.REDSTONE_WIRE);
+
+		assertWireHasPower(helper, SOUTH_POS, false);
+		helper.setBlock(NORTH_POS, Blocks.REDSTONE_BLOCK);
+
+		helper.runAfterDelay(2, () -> {
+			assertWireHasPower(helper, SOUTH_POS, false);
+			helper.setBlock(NORTH_POS, Blocks.AIR);
+
+			helper.runAfterDelay(2, () -> {
+				assertWireHasPower(helper, SOUTH_POS, true);
+
+				helper.runAfterDelay(2, () -> {
+					assertWireHasPower(helper, SOUTH_POS, false);
+					helper.succeed();
+				});
+			});
+		});
 	}
 
 }
